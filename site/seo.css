@@ -97,6 +97,16 @@ h1 {
   color: #443b36;
   font-size: clamp(18px, 2.5vw, 22px);
 }
+.official-site {
+  max-width: 760px;
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.official-site a {
+  color: var(--accent);
+}
 .hero-actions {
   display: flex;
   flex-wrap: wrap;

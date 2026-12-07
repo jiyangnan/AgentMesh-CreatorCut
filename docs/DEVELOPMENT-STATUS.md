@@ -321,6 +321,21 @@ evidence is recorded in
   signing, x64 and non-Darwin policy, power-loss tests, and product caller
   integration remain blocking work.
 
+## Official product URL for crawlers (2026-12-07)
+
+- `site/llms.txt` now leads with the product name CreatorCut and
+  `Official website: https://creatorcut.agentmesh360.com/` before the macOS,
+  Ubuntu, and Windows install commands. Those install commands remain.
+- The Chinese, English, Japanese, and Korean homepages, plus both public
+  guides, show that absolute URL in visible page copy. Product positioning is
+  unchanged: CreatorCut is post-production for an existing talking-head or
+  product-demo recording. One confirmed signed Director plan stays 50 credits,
+  and local execution still consumes no cloud credits.
+- `scripts/validate-site.mjs` rejects an `llms.txt` that leads with install
+  commands and a public page whose body omits the official product URL.
+- This repository change does not publish the live site. Production publish
+  stays with `deploy-creatorcut-site.yml` in `jiyangnan/agentmesh-core`.
+
 ## AgentMesh360 账户活动入口（2026-09-07）
 
 - 官网四种语言均提供中央账户签到入口，完成后可显示账户返回的进度。

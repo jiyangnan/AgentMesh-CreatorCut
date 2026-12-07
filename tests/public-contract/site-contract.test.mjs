@@ -31,6 +31,28 @@ test("public website preserves the product and trust boundary", () => {
   assert.deepEqual(validateSite(resolve(repositoryRoot, "site")), []);
 });
 
+test("llms.txt leads with the official product URL", () => {
+  const llms = readFileSync(resolve(repositoryRoot, "site/llms.txt"), "utf8");
+  assert.equal(
+    llms.startsWith(
+      "# CreatorCut\n\nProduct name: CreatorCut\nOfficial website: https://creatorcut.agentmesh360.com/\n",
+    ),
+    true,
+  );
+  const official = llms.indexOf(
+    "Official website: https://creatorcut.agentmesh360.com/",
+  );
+  const install = llms.indexOf(
+    "curl -fsSL https://raw.githubusercontent.com/jiyangnan/AgentMesh-CreatorCut/main/scripts/install.sh | bash",
+  );
+  assert.ok(official >= 0 && install > official);
+  assert.ok(
+    llms.includes(
+      "irm https://raw.githubusercontent.com/jiyangnan/AgentMesh-CreatorCut/main/scripts/install.ps1 | iex",
+    ),
+  );
+});
+
 test("public website links and indexes both editing guides", () => {
   const site = resolve(repositoryRoot, "site");
   const landing = readFileSync(resolve(site, "zh/index.html"), "utf8");

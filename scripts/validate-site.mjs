@@ -16,6 +16,7 @@ const REQUIRED_LOCALES = [
   ["ko", "https://creatorcut.agentmesh360.com/ko/"],
 ];
 
+const OFFICIAL_PRODUCT_URL = "https://creatorcut.agentmesh360.com/";
 const ANALYTICS_SCRIPT_URL = "https://analytics.agentmesh360.com/script.js";
 const ANALYTICS_WEBSITE_ID = "2cb77930-61ba-46d3-aa1b-aa5cbc546297";
 const ANALYTICS_DOMAIN = "creatorcut.agentmesh360.com";
@@ -240,6 +241,11 @@ export function validateSite(rootInput) {
         `${page}: hero must keep platform-specific commands beside the install CTA`,
       );
     }
+    if (!hero?.includes(`href="${OFFICIAL_PRODUCT_URL}"`)) {
+      errors.push(
+        `${page}: hero product copy is missing the official product URL`,
+      );
+    }
     if (
       !html.includes("creatorcut onboard") ||
       !html.includes('class="onboard-flow"')
@@ -328,7 +334,57 @@ export function validateSite(rootInput) {
     }
   }
 
+  assertOfficialProductUrl(root, errors);
   return errors;
+}
+
+function assertOfficialProductUrl(root, errors) {
+  const llmsPath = join(root, "llms.txt");
+  if (!existsSync(llmsPath)) return;
+  const llms = readFileSync(llmsPath, "utf8");
+  const officialLine = `Official website: ${OFFICIAL_PRODUCT_URL}`;
+  const productIndex = llms.indexOf("Product name: CreatorCut");
+  const officialIndex = llms.indexOf(officialLine);
+  const installIndex = Math.min(
+    ...REQUIRED_INSTALL_COMMANDS.map((command) => {
+      const index = llms.indexOf(command);
+      return index < 0 ? Number.POSITIVE_INFINITY : index;
+    }),
+  );
+  if (!llms.startsWith("# CreatorCut\n")) {
+    errors.push("llms.txt: must lead with the product name CreatorCut");
+  }
+  if (productIndex < 0 || productIndex > 160) {
+    errors.push("llms.txt: product name must appear near the top");
+  }
+  if (!(officialIndex >= 0 && officialIndex < installIndex)) {
+    errors.push("llms.txt: official website must precede the install commands");
+  }
+  for (const command of REQUIRED_INSTALL_COMMANDS) {
+    if (!llms.includes(command)) {
+      errors.push("llms.txt: exact install command is missing");
+    }
+  }
+  for (const sentence of [
+    "It is not a topic-to-video generator.",
+    "One confirmed signed Director plan costs 50 AgentMesh credits.",
+    "Local execution consumes no cloud credits.",
+  ]) {
+    if (!llms.includes(sentence)) {
+      errors.push(
+        `llms.txt: required product statement is missing: ${sentence}`,
+      );
+    }
+  }
+
+  for (const page of htmlFiles(root)) {
+    const html = readFileSync(page, "utf8");
+    const headEnd = html.search(/<\/head>/iu);
+    const body = headEnd >= 0 ? html.slice(headEnd) : "";
+    if (!body.includes(`href="${OFFICIAL_PRODUCT_URL}"`)) {
+      errors.push(`${page}: body is missing the official product URL`);
+    }
+  }
 }
 
 const invokedPath = process.argv[1] ? resolve(process.argv[1]) : "";

@@ -258,6 +258,20 @@ h1 .marker::after {
   color: var(--ink);
 }
 
+.official-site {
+  max-width: 620px;
+  margin: 18px 0 0;
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.official-site a {
+  color: inherit;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;

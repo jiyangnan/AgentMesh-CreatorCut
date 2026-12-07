@@ -312,6 +312,24 @@ Director or native-host UI acceptance.
       website ID with query-string collection disabled; the site contract
       rejects missing, duplicated or mixed-product analytics configuration.
 
+## TC-SITE-003: official product URL discovery
+
+- [x] `site/llms.txt` leads with `Product name: CreatorCut` and
+      `Official website: https://creatorcut.agentmesh360.com/` before either
+      public install command.
+- [x] Both exact install commands remain in `llms.txt` and on every localized
+      homepage. The post-production boundary stays: CreatorCut edits an
+      existing talking-head or product-demo recording and is not a
+      topic-to-video generator. One confirmed signed Director plan remains 50
+      credits, and local execution still consumes no cloud credits.
+- [x] Every localized homepage hero and both editing guides include a visible
+      `https://creatorcut.agentmesh360.com/` link in page copy, ahead of the
+      GitHub and install links.
+- [x] The site contract rejects an `llms.txt` that puts install commands ahead
+      of the official website, and a public page whose body omits that URL.
+- [x] `node scripts/validate-site.mjs site` and
+      `node --test tests/public-contract/site-contract.test.mjs` pass.
+
 ## TC-SITE-002：中央账户签到入口
 
 - [x] 四语言入口地址和文案正确，标识产品来源为 `creatorcut`。

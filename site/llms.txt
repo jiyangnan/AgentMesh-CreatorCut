@@ -1,7 +1,12 @@
-# AgentMesh-CreatorCut
+# CreatorCut
 
-AgentMesh-CreatorCut is the AgentMesh360 intelligent post-production product
-for existing talking-head recordings and product screen recordings.
+Product name: CreatorCut
+Official website: https://creatorcut.agentmesh360.com/
+
+CreatorCut (AgentMesh-CreatorCut) is the AgentMesh360 intelligent
+post-production product for existing talking-head recordings and product
+screen recordings.
+The canonical product URL is https://creatorcut.agentmesh360.com/.
 
 ## Best Fit
 

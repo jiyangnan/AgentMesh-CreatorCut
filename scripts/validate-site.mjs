@@ -10,8 +10,8 @@ const REQUIRED_INSTALL_COMMANDS = [
 ];
 
 const REQUIRED_LOCALES = [
-  ["zh-CN", "https://creatorcut.agentmesh360.com/zh/"],
-  ["en", "https://creatorcut.agentmesh360.com/"],
+  ["zh-CN", "https://creatorcut.agentmesh360.com/"],
+  ["en", "https://creatorcut.agentmesh360.com/en/"],
   ["ja", "https://creatorcut.agentmesh360.com/ja/"],
   ["ko", "https://creatorcut.agentmesh360.com/ko/"],
 ];
@@ -70,10 +70,10 @@ export function validateSite(rootInput) {
   const requiredPages = [
     [
       "index.html",
-      "en",
-      "EN",
+      "zh-CN",
+      "中",
       [
-        ["/zh/", "zh-CN"],
+        ["/en/", "en"],
         ["/ja/", "ja"],
         ["/ko/", "ko"],
       ],
@@ -84,30 +84,30 @@ export function validateSite(rootInput) {
       "zh-CN",
       "中",
       [
-        ["/", "en"],
-        ["/ja/", "ja"],
-        ["/ko/", "ko"],
-      ],
-      "https://agentmesh360.com/zh/",
-    ],
-    [
-      "en/index.html",
-      "en",
-      "EN",
-      [
-        ["/zh/", "zh-CN"],
+        ["/en/", "en"],
         ["/ja/", "ja"],
         ["/ko/", "ko"],
       ],
       "https://agentmesh360.com/",
     ],
     [
+      "en/index.html",
+      "en",
+      "EN",
+      [
+        ["/", "zh-CN"],
+        ["/ja/", "ja"],
+        ["/ko/", "ko"],
+      ],
+      "https://agentmesh360.com/en/",
+    ],
+    [
       "ja/index.html",
       "ja",
       "日",
       [
-        ["/zh/", "zh-CN"],
-        ["/", "en"],
+        ["/", "zh-CN"],
+        ["/en/", "en"],
         ["/ko/", "ko"],
       ],
       "https://agentmesh360.com/ja/",
@@ -117,8 +117,8 @@ export function validateSite(rootInput) {
       "ko",
       "한",
       [
-        ["/zh/", "zh-CN"],
-        ["/", "en"],
+        ["/", "zh-CN"],
+        ["/en/", "en"],
         ["/ja/", "ja"],
       ],
       "https://agentmesh360.com/ko/",
@@ -259,7 +259,7 @@ export function validateSite(rootInput) {
       (html.match(/data-purchase-cta/gu) ?? []).length < 4 ||
       (
         html.match(
-          /https:\/\/agentmesh360\.com\/app\/(?:\?lang=(?:zh-CN|ja|ko))?#pricing/gu,
+          /https:\/\/agentmesh360\.com\/app\/(?:\?lang=(?:zh-CN|en|ja|ko))?#pricing/gu,
         ) ?? []
       ).length < 4
     ) {

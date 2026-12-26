@@ -11,8 +11,14 @@ const repositoryRoot = resolve(
 );
 
 const checkinLinks = {
-  "index.html": ["https://agentmesh360.com/app/#check-in", "Check in"],
-  "en/index.html": ["https://agentmesh360.com/app/#check-in", "Check in"],
+  "index.html": [
+    "https://agentmesh360.com/app/?lang=zh-CN#check-in",
+    "今日签到",
+  ],
+  "en/index.html": [
+    "https://agentmesh360.com/app/?lang=en#check-in",
+    "Check in",
+  ],
   "zh/index.html": [
     "https://agentmesh360.com/app/?lang=zh-CN#check-in",
     "今日签到",
